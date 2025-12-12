@@ -3,16 +3,27 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "android": "react-native run-android",
-    "ios": "react-native run-ios",
+    "android": "npx react-native run-android --list-devices",
+    "ios": "npx react-native run-ios --list-devices",
     "lint": "eslint .",
-    "start": "react-native start",
+    "start": "npx react-native start --reset-cache --client-logs",
+    "pods": "cd ios && RCT_NEW_ARCH_ENABLED=1 bundle install && bundle exec pod install && cd ..",
+    "cleanPods": "cd ios && pod deintegrate && rm Podfile.lock && cd ..",
+    "cleanAndroid": "cd android && ./gradlew clean && deleteGradleFiles",
+    "deleteGradleFiles": "cd android && rm -rf .gradle && rm -rd .idea && cd ..",
     "test": "jest"
+  },
+  "codegenConfig": {
+    "name": "MyTurboModules",
+    "type": "modules",
+    "jsSrcsDir": "./src/specs",
+    "android": {
+      "javaPackageName": "com.turboapp.turbomodules"
+    }
   },
   "dependencies": {
     "react": "19.1.0",
     "react-native": "0.81.4",
-    "@react-native/new-app-screen": "0.81.4",
     "react-native-safe-area-context": "^5.5.2"
   },
   "devDependencies": {
